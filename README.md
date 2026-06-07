@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Babu Online
 
-## Getting Started
+A premium, casino-inspired private messaging landing page for a `.online` domain. This is not a gambling website and includes no betting, deposits, withdrawals, games, bonuses, sweepstakes, wagering, or gambling functionality.
 
-First, run the development server:
+## Install
+
+```bash
+npm install
+```
+
+## Run Locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## tawk.to Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a free account at `https://www.tawk.to/`.
+2. Add your website as a property.
+3. In the tawk.to dashboard, open the property settings and copy the embed script.
+4. In the script URL, use the values from `https://embed.tawk.to/{PROPERTY_ID}/{WIDGET_ID}`.
+5. Create `.env.local` in the project root:
 
-## Learn More
+```bash
+NEXT_PUBLIC_TAWK_PROPERTY_ID=your_property_id
+NEXT_PUBLIC_TAWK_WIDGET_ID=default
+```
 
-To learn more about Next.js, take a look at the following resources:
+If `NEXT_PUBLIC_TAWK_PROPERTY_ID` is missing, the site still loads. In development, it logs a warning so you know the widget is not active yet.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment To Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Push this project to a GitHub, GitLab, or Bitbucket repository.
+2. In Vercel, choose **Add New Project** and import the repository.
+3. Keep the framework preset as **Next.js**.
+4. Add these Environment Variables in Vercel Project Settings:
 
-## Deploy on Vercel
+```bash
+NEXT_PUBLIC_TAWK_PROPERTY_ID=your_property_id
+NEXT_PUBLIC_TAWK_WIDGET_ID=default
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+5. Deploy. Vercel will run `npm install` and `npm run build` automatically.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Connect A Custom `.online` Domain
+
+1. Open the project in Vercel.
+2. Go to **Settings > Domains**.
+3. Add your `.online` domain.
+4. Follow Vercel's DNS instructions. Most domains use either Vercel nameservers or an `A` record plus `CNAME`.
+5. Wait for DNS verification and SSL provisioning to complete.
+
+## Edit The Brand
+
+- Brand name, tagline, email, description, and URL: `src/config/site.ts`
+- Main page sections: `src/components/`
+- Colors and global styling: `src/app/globals.css`
+- Metadata and favicon link: `src/app/layout.tsx`
+- Favicon placeholder: `public/favicon.svg`
+
+## Quality Checks
+
+```bash
+npm run lint
+npm run build
+npx tsc --noEmit
+```
